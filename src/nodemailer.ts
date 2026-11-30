@@ -49,7 +49,7 @@ const UNSUPPORTED = [
  *
  * @example
  *   import nodemailer from 'nodemailer'
- *   import { createEntropostTransport } from '@entropost/node/nodemailer'
+ *   import { createEntropostTransport } from '@entro314labs/entropost/nodemailer'
  *
  *   const transporter = nodemailer.createTransport(
  *     createEntropostTransport({ apiKey: process.env.ENTROPOST_API_KEY! }),

@@ -1,5 +1,5 @@
 {
-  "name": "@entropost/node",
+  "name": "@entro314labs/entropost",
   "version": "0.2.0",
   "private": false,
   "description": "Client for the Entropost transactional email API",

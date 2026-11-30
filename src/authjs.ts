@@ -17,7 +17,7 @@ export interface EntropostProviderOptions extends EntropostOptions {
  *
  * @example
  *   import NextAuth from 'next-auth'
- *   import Entropost from '@entropost/node/authjs'
+ *   import Entropost from '@entro314labs/entropost/authjs'
  *
  *   export const { handlers, auth } = NextAuth({
  *     adapter, // email sign-in needs a database adapter

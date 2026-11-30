@@ -1,4 +1,4 @@
-# @entropost/node
+# @entro314labs/entropost
 
 A client for the Entropost transactional email API. No runtime dependencies: it uses the global
 `fetch` and WebCrypto, so it runs on Node 20+, Bun, Deno and Cloudflare Workers.
@@ -6,13 +6,13 @@ A client for the Entropost transactional email API. No runtime dependencies: it 
 ## Install
 
 ```sh
-npm install @entropost/node
+npm install @entro314labs/entropost
 ```
 
 ## Send
 
 ```ts
-import { Entropost, EntropostError } from '@entropost/node'
+import { Entropost, EntropostError } from '@entro314labs/entropost'
 
 const entropost = new Entropost(process.env.ENTROPOST_API_KEY!) // eptx_…
 
@@ -128,7 +128,7 @@ Pass the raw request body (not re-serialized JSON), the request headers and the 
 `whsec_…` secret. Deliveries older or newer than five minutes are refused.
 
 ```ts
-import { verifyWebhook, WebhookVerificationError } from '@entropost/node'
+import { verifyWebhook, WebhookVerificationError } from '@entro314labs/entropost'
 
 // Cloudflare Workers, Bun, Deno, or any fetch-style handler
 export default {
@@ -155,11 +155,11 @@ and pass `req.body` (a Buffer) and `req.headers`.
 
 ## Nodemailer
 
-`@entropost/node/nodemailer` is a Nodemailer transport that sends through the API instead of SMTP
+`@entro314labs/entropost/nodemailer` is a Nodemailer transport that sends through the API instead of SMTP
 (`npm install nodemailer`).
 
 ```ts
-import { createEntropostTransport } from '@entropost/node/nodemailer'
+import { createEntropostTransport } from '@entro314labs/entropost/nodemailer'
 import nodemailer from 'nodemailer'
 
 const transporter = nodemailer.createTransport(createEntropostTransport({ apiKey: process.env.ENTROPOST_API_KEY! }))
@@ -184,12 +184,12 @@ options the API has no field for (`amp`, `icalEvent`, `alternatives`, `list`, `i
 
 ## Auth.js
 
-`@entropost/node/authjs` is an email provider for Auth.js (`@auth/core`, NextAuth v5). It sends a
+`@entro314labs/entropost/authjs` is an email provider for Auth.js (`@auth/core`, NextAuth v5). It sends a
 plain sign-in email with the link, as text and as simple HTML. Email sign-in needs a database
 adapter.
 
 ```ts
-import Entropost from '@entropost/node/authjs'
+import Entropost from '@entro314labs/entropost/authjs'
 import NextAuth from 'next-auth'
 
 export const { handlers, auth, signIn } = NextAuth({
