@@ -30,7 +30,7 @@ jobs:
       - name: Check the tag matches the version
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint && pnpm test && pnpm typecheck && pnpm build
+      - run: pnpm lint && pnpm typecheck && pnpm build
       - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

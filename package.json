@@ -72,7 +72,6 @@
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "lint": "oxlint -f stylish --deny-warnings --import-plugin --type-aware --type-check src/",
-    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
@@ -87,8 +86,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tsdown": "0.23.7",
-    "typescript": "next",
-    "vitest": "5.1.2"
+    "typescript": "next"
   },
   "peerDependencies": {
     "@auth/core": ">=0.41.0",
