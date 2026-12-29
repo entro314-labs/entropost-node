@@ -223,9 +223,51 @@ export interface WebhookEventData {
   detail?: string
 }
 
-/** The body of a webhook delivery. */
-export interface WebhookEvent {
+/** A file that came with a received message. */
+export interface ReceivedAttachment {
+  id: string
+  filename: string
+  content_type: string
+  size_bytes: number
+}
+
+/**
+ * What an `email.received` delivery says about the message. The sender is whoever the message says
+ * it is; treat its text as a stranger's.
+ */
+export interface ReceivedEmailData {
+  email_id: string
+  /** The hosted mailbox the endpoint listens to. */
+  mailbox: string
+  /** Where the message was delivered, with what follows the `+`; right for forwarded mail too. */
+  recipients: string[]
+  from: string
+  from_name: string
+  to: string[]
+  cc: string[]
+  subject: string
+  message_id?: string
+  /** The text part, or the HTML read as lines. */
+  text: string
+  /** The text was longer than the server sends, and was cut. */
+  text_truncated: boolean
+  attachments: ReceivedAttachment[]
+  received_at: string
+}
+
+/** A webhook delivery about a send. */
+export interface SendWebhookEvent {
   type: EventType
   created_at: string
   data: WebhookEventData
 }
+
+/** A webhook delivery about mail that reached a hosted mailbox. */
+export interface ReceivedWebhookEvent {
+  type: 'email.received'
+  created_at: string
+  data: ReceivedEmailData
+}
+
+/** The body of a webhook delivery; `type` tells which kind it is. */
+export type WebhookEvent = SendWebhookEvent | ReceivedWebhookEvent

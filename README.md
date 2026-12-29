@@ -138,6 +138,9 @@ export default {
       if (event.type === 'email.bounced') {
         // event.data.recipient, event.data.dsn, event.data.detail
       }
+      if (event.type === 'email.received') {
+        // mail that reached your mailbox: event.data.recipients, event.data.from, event.data.text
+      }
       return new Response(null, { status: 204 })
     } catch (error) {
       if (error instanceof WebhookVerificationError) return new Response(null, { status: 400 })
@@ -151,7 +154,9 @@ With Express, read the body raw: `app.post('/hooks', express.raw({ type: 'applic
 and pass `req.body` (a Buffer) and `req.headers`.
 
 `webhook-id` is the same across retries of one delivery; use it to drop duplicates.
-`event.data.tags` carries the send's tags; `event.data.scheduled_at` is set for a scheduled send.
+On a send's event, `event.data.tags` carries the send's tags and `event.data.scheduled_at` is set for
+a scheduled send. An `email.received` event has a shape of its own, so check `event.type` before
+reading `event.data`.
 
 ## Nodemailer
 

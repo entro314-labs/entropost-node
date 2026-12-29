@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `verifyWebhook` knows `email.received`, the mail that reaches a hosted mailbox, with its own types
+  `ReceivedWebhookEvent`, `ReceivedEmailData` and `ReceivedAttachment`.
+
+### Changed
+
+- `WebhookEvent` is now a union of `SendWebhookEvent` and `ReceivedWebhookEvent`. TypeScript code
+  that reads a send's own fields, such as `event.data.recipient`, checks `event.type` first.
+
 ### Removed
 
 - Automated test suite, test tooling and CI test steps.
